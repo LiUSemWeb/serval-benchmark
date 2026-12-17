@@ -78,6 +78,8 @@ NAMES = {"jena": "Jena 6.3.0", "rdf4j": "RDF4J 6.1.0", "fedx": "FedX 6.1.0", "fe
          "hefquin": "HeFQUIN 0.0.14", "hefquin-patched": "HeFQUIN 0.0.14 (patched)", "comunica-dev": "Comunica (dev.)", "comunica": "Comunica 5.5.1",
          "qlever": "QLever v0.6.0", "virtuoso": "Virtuoso 7.2.17"}
 
+NAMES = type("Names", (dict,), {"__missing__": lambda self, key: key})(NAMES)  # local: unknown engines keep their key
+
 
 GROUP_CONCAT = re.compile(r"GROUP_CONCAT\s*\([^;()]*;\s*SEPARATOR\s*=\s*(['\"])(.*?)\1\s*\)\s*AS\s*\?(\w+)", re.I)
 

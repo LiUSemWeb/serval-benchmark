@@ -27,6 +27,7 @@ import time
 from pathlib import Path
 
 from common import CONFIG, ROOT, base_url, docker_rm, engine_memory, http_get, step
+from common import path
 import virtuoso  # noqa: E402
 
 # the engines inside the image (engines/Dockerfile)
@@ -48,6 +49,9 @@ def command(engine, query, result, timeout, members, fdesc):
         return f"java -Dtimeout={timeout} -cp '{R}/*:{RUNNERS}' Rdf4jRun fedx {query} {result} {members}"
     if engine == "hefquin":
         return f"{H} --query {query} --federationDescription {fdesc} --results=JSON > {result}"
+    if engine in CONFIG.get("hefquin", {}):
+        h = f"/opt/hefquin/{engine}"
+        return f"HEFQUIN_HOME={h} {h}/bin/hefquin --query {query} --federationDescription {fdesc} --results=JSON > {result}"
     if engine in ("comunica", "comunica-dev"):
         js = CREL if engine == "comunica" else CDEV
         return f"node {js} -f {query} --serviceAllowVariableTargets -t application/sparql-results+json > {result}"
@@ -130,6 +134,7 @@ class Harness:
         return ["docker", "run", "--rm", "--name", "serval-engine", "--network", "host", "--cpuset-cpus", self.cpus,
                 "--memory", self.memory, "--memory-swap", self.memory, "-u", f"{os.getuid()}:{os.getgid()}",
                 "-v", f"{self.work}:{self.work}", "-w", str(self.work), "-e", f"JAVA_TOOL_OPTIONS={self.java}", "-e", f"NODE_OPTIONS={self.node}",
+                "-v", f"{path('data') / 'hefquin'}:/opt/hefquin:ro",
                 self.image, "timeout", "-k", "10", str(self.timeout), "bash", "-c", cmd]
 
     def boxed(self, cmd, err):
