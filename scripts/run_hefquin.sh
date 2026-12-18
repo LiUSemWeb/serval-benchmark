@@ -1,17 +1,24 @@
 #!/usr/bin/env bash
-# Wrapper that builds the HeFQUIN dev and release pages in one go.
+# Run the benchmark for the HeFQUIN dev and release versions, and build
+# a results page for each.
 #
 #   config/config_hefquin_dev.yaml       -> docs/dev/
 #   config/config_hefquin_releases.yaml  -> docs/releases/
 #
-# For each configuration, it installs the HeFQUIN versions, runs both
-# federations, builds the summary, and writes the explorer.
+# For each configuration, it copies it to config/config.yaml, installs
+# its HeFQUIN versions, runs the benchmark, and writes the explorer.
+# Runs already done are not repeated.
 #
-# config/config.yaml is left with the last configuration.
+# config/config.yaml is restored when the script ends, also after a
+# failure or Ctrl-C.
 #
 # Usage: scripts/run_hefquin.sh   (from the project root)
 
 set -euo pipefail
+
+backup=$(mktemp)
+cp config/config.yaml "$backup"
+trap 'cp "$backup" config/config.yaml && rm -f "$backup"' EXIT
 
 run() {
   local config=$1 site=$2 title=$3
@@ -25,9 +32,8 @@ run() {
   cp "$config" config/config.yaml
   python3 engines/hefquin.py
 
-  # Runs are shared between the configurations and never repeated.
-  # Evaluation is forced so that the results hold exactly the versions
-  # of this configuration. It needs the endpoint, so it runs here.
+  # Runs are shared between the configurations and not repeated.
+  # The explore sites are regenerated every time.
   python3 scripts/endpoint.py start fedshop200
   snakemake -c1 --rerun-incomplete --forcerun evaluate fedshop200
   python3 scripts/endpoint.py stop fedshop200
@@ -37,7 +43,6 @@ run() {
   python3 scripts/endpoint.py stop largerdfbench
 
   snakemake -c1 summary
-  rm -rf "$site"
   python3 scripts/hefquin_explore.py --to "$site" --title "$title"
 
   echo "== $config done: ran both federations, built the summary," \
