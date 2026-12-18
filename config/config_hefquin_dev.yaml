@@ -70,7 +70,7 @@ federations:
     proxy_port: 7013
     # a member endpoint that must answer before the runs (endpoint/check_endpoint.py)
     check_graph: http://example.org/GeoNames
-    repetitions: 3
+    repetitions: 1
     # the queries as written by the authors are LargeRDFBench's SERVICE-IRI workload: the generated service-iri/ queries
     # are the same queries up to braces and blanks (same outcome in all 256 pairs of the campaign of 2026-12), so they
     # are no longer run (2026-12-04)
