@@ -49,14 +49,14 @@ engines:
   # development version of the campaign of 2026-11)
   # fedx-modified: FeDivers-exec, named fedivers-exec on the pages and in the commands they show (scripts/common.py)
   list:
-    #- hefquin-0.0.15
+    - hefquin-0.0.15
     - hefquin-main
     #- hefquin-feature-branch
 
 # HeFQUIN versions (engines/hefquin.py), add a name to engines.list to run it
 hefquin:
-  # hefquin-0.0.15:
-  #   release: "0.0.15"
+  hefquin-0.0.15:
+     release: "0.0.15"
   hefquin-main:
     branch: main
   #hefquin-feature-branch:
