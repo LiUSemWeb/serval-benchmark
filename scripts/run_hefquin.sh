@@ -41,11 +41,11 @@ run() {
   # Runs are shared between the configurations and not repeated.
   # The explore sites are regenerated every time.
   python3 scripts/endpoint.py start fedshop200
-  snakemake -c1 --rerun-incomplete --forcerun evaluate fedshop200
+  snakemake -c1 fedshop200 --rerun-incomplete --forcerun evaluate
   #python3 scripts/endpoint.py stop fedshop200
 
   #python3 scripts/endpoint.py start largerdfbench
-  #snakemake -c1 --rerun-incomplete --forcerun evaluate largerdfbench
+  #snakemake -c1 largerdfbench --rerun-incomplete --forcerun evaluate
   #python3 scripts/endpoint.py stop largerdfbench
 
   snakemake -c1 summary
