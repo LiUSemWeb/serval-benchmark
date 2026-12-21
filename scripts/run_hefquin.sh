@@ -52,7 +52,7 @@ run() {
   python3 scripts/hefquin_explore.py --to "$site" --title "$title"
 
   #echo "== $config done: ran both federations, built the summary," \
-       "and wrote the explorer to $site/index.html"
+  #     "and wrote the explorer to $site/index.html"
 }
 
 run config/config_hefquin_dev.yaml docs/dev "HeFQUIN: development versions"
