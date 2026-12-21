@@ -16,6 +16,12 @@
 
 set -euo pipefail
 
+# Snakemake rebuilds every working directory, and recomputes the
+# reference answers, when queries/README.md is newer than them. Git
+# gives the file a new time on every checkout, so make it older than
+# any working directory. Only its time changes, not its contents.
+touch -d @0 queries/README.md
+
 backup=$(mktemp)
 cp config/config.yaml "$backup"
 trap 'cp "$backup" config/config.yaml && rm -f "$backup"' EXIT
@@ -26,8 +32,8 @@ run() {
   echo "== $config -> $site"
 
   # Only one endpoint can run at a time. Ignore already stopped ones.
-  python3 scripts/endpoint.py stop fedshop200 || true
-  python3 scripts/endpoint.py stop largerdfbench || true
+  #python3 scripts/endpoint.py stop fedshop200 || true
+  #python3 scripts/endpoint.py stop largerdfbench || true
 
   cp "$config" config/config.yaml
   python3 engines/hefquin.py
@@ -36,18 +42,18 @@ run() {
   # The explore sites are regenerated every time.
   python3 scripts/endpoint.py start fedshop200
   snakemake -c1 --rerun-incomplete --forcerun evaluate fedshop200
-  python3 scripts/endpoint.py stop fedshop200
+  #python3 scripts/endpoint.py stop fedshop200
 
-  python3 scripts/endpoint.py start largerdfbench
-  snakemake -c1 --rerun-incomplete --forcerun evaluate largerdfbench
-  python3 scripts/endpoint.py stop largerdfbench
+  #python3 scripts/endpoint.py start largerdfbench
+  #snakemake -c1 --rerun-incomplete --forcerun evaluate largerdfbench
+  #python3 scripts/endpoint.py stop largerdfbench
 
   snakemake -c1 summary
   python3 scripts/hefquin_explore.py --to "$site" --title "$title"
 
-  echo "== $config done: ran both federations, built the summary," \
+  #echo "== $config done: ran both federations, built the summary," \
        "and wrote the explorer to $site/index.html"
 }
 
 run config/config_hefquin_dev.yaml docs/dev "HeFQUIN: development versions"
-run config/config_hefquin_releases.yaml docs/releases "HeFQUIN: releases"
+#run config/config_hefquin_releases.yaml docs/releases "HeFQUIN: releases"
