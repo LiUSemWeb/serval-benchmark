@@ -16,6 +16,12 @@
 
 set -euo pipefail
 
+# Snakemake rebuilds every working directory, and recomputes the
+# reference answers, when queries/README.md is newer than them. Git
+# gives the file a new time on every checkout, so make it older than
+# any working directory. Only its time changes, not its contents.
+touch -d @0 queries/README.md
+
 backup=$(mktemp)
 cp config/config.yaml "$backup"
 trap 'cp "$backup" config/config.yaml && rm -f "$backup"' EXIT
@@ -35,11 +41,11 @@ run() {
   # Runs are shared between the configurations and not repeated.
   # The explore sites are regenerated every time.
   python3 scripts/endpoint.py start fedshop200
-  snakemake -c1 --rerun-incomplete --forcerun evaluate fedshop200
+  snakemake -c1 fedshop200 --rerun-incomplete --forcerun evaluate
   python3 scripts/endpoint.py stop fedshop200
 
   python3 scripts/endpoint.py start largerdfbench
-  snakemake -c1 --rerun-incomplete --forcerun evaluate largerdfbench
+  snakemake -c1 largerdfbench --rerun-incomplete --forcerun evaluate
   python3 scripts/endpoint.py stop largerdfbench
 
   snakemake -c1 summary

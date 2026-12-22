@@ -56,7 +56,7 @@ engines:
 # HeFQUIN versions (engines/hefquin.py), add a name to engines.list to run it
 hefquin:
   hefquin-0.0.15:
-    release: "0.0.15"
+     release: "0.0.15"
   hefquin-main:
     branch: main
   #hefquin-feature-branch:
@@ -70,7 +70,7 @@ federations:
     proxy_port: 7013
     # a member endpoint that must answer before the runs (endpoint/check_endpoint.py)
     check_graph: http://example.org/GeoNames
-    repetitions: 3
+    repetitions: 1
     # the queries as written by the authors are LargeRDFBench's SERVICE-IRI workload: the generated service-iri/ queries
     # are the same queries up to braces and blanks (same outcome in all 256 pairs of the campaign of 2026-12), so they
     # are no longer run (2026-12-04)
@@ -84,7 +84,7 @@ federations:
     virtuoso_port: 7021
     proxy_port: 7003
     check_graph: http://www.vendor3.fr/
-    repetitions: 3
+    repetitions: 1
     workloads: [service-iri, gp-aware, result-aware]
     # reference answers (scripts/ground_truth.py): the iri queries with SERVICE evaluated as GRAPH, as bags, since
     # 2026-12-04 (FedShop200 has no blank node, so this is the semantics of the queries; their flat version, the

@@ -2,8 +2,10 @@
 """
 Run scripts/explore.py for the HeFQUIN versions in engines.list.
 
-Two things differ from running scripts/explore.py directly:
+Three things differ from running scripts/explore.py directly:
 
+  - only the repetitions of the configuration are read, not every
+    repetition in the output folder
   - only the versions in engines.list are shown: every other engine
     with results is passed to explore.py as --exclude
   - each version gets a color of its own: matplotlib's tab10, in the
@@ -24,6 +26,13 @@ import explore
 from common import CONFIG, path
 
 engines = CONFIG["engines"]["list"]
+
+# Only the repetitions of this configuration: the output folder may
+# hold more, made by another configuration
+all_repetitions = explore.repetitions
+explore.repetitions = lambda output, fed: [
+    d for d in all_repetitions(output, fed)
+    if int(d.name[1:]) <= CONFIG["federations"][fed]["repetitions"]]
 
 # The engines with results (summary/cases.csv, from "snakemake summary")
 with open(path("output") / "summary" / "cases.csv", newline="", encoding="utf-8") as f:
