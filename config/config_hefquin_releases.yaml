@@ -55,8 +55,6 @@ engines:
 
 # HeFQUIN versions (engines/hefquin.py), add a name to engines.list to run it
 hefquin:
-  hefquin-0.0.13:
-    release: "0.0.13"
   hefquin-0.0.14:
     release: "0.0.14"
   hefquin-0.0.15:
